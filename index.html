@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحميل وسماع القرآن الكريم mp3 - بصوت جميع القراء</title>
+<meta name="description" content="استمع أو حمّل القرآن الكريم كاملاً بصيغة mp3 بصوت أكثر من 200 قارئ (ياسر الدوسري، عبد الباسط، السديس، الحصري، وغيرهم) مجاناً وبدون تسجيل. تحميل مباشر لكل سورة.">
+<meta name="keywords" content="تحميل القرآن الكريم mp3, استماع القرآن, القرآن كامل mp3, تحميل القرآن بصوت القراء, ياسر الدوسري mp3, عبد الباسط عبد الصمد, السديس, القرآن الكريم للاستماع">
+<meta name="author" content="تحميل وسماع القرآن الكريم">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (لمشاركة أفضل على واتساب/فيسبوك/تويتر) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحميل وسماع القرآن الكريم mp3 - بصوت جميع القراء">
+<meta property="og:description" content="استمع أو حمّل القرآن الكريم كاملاً بصيغة mp3 بصوت أكثر من 200 قارئ، مجاناً وبدون تسجيل.">
+<meta property="og:locale" content="ar_AR">
+
+<!-- بيانات منظّمة لمساعدة جوجل على فهم الموقع -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "تحميل وسماع القرآن الكريم mp3",
+  "description": "منصة لاستماع وتحميل القرآن الكريم كاملاً بصيغة mp3 بصوت أكثر من 200 قارئ",
+  "inLanguage": "ar"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0e2620;
+    --ink-2: #123329;
+    --parchment: #f4ecd8;
+    --parchment-dim: #cfc4a3;
+    --gold: #c9a227;
+    --gold-bright: #e0bc4a;
+    --teal: #1f5c4d;
+    --line: rgba(244,236,216,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(ellipse at top, #143a30 0%, var(--ink) 55%, #081712 100%);
+    color: var(--parchment);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    padding-bottom: 110px; /* room for player bar */
+  }
+
+  /* ---------- Decorative header ---------- */
+  header{
+    position:relative;
+    padding: 56px 24px 40px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(201,162,39,0.10) 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(201,162,39,0.08) 0, transparent 45%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.12em;
+    color: var(--gold-bright);
+    text-transform:uppercase;
+    font-weight:500;
+    margin-bottom:14px;
+    opacity:.9;
+  }
+  h1{
+    font-family:'Amiri', serif;
+    font-size: clamp(28px, 5.5vw, 50px);
+    font-weight:700;
+    margin:0 0 12px;
+    color: var(--parchment);
+    text-shadow: 0 2px 24px rgba(201,162,39,0.25);
+  }
+  .bismillah{
+    font-family:'Amiri', serif;
+    font-size: clamp(20px,3vw,28px);
+    color: var(--gold-bright);
+    margin: 6px 0 18px;
+    direction: rtl;
+  }
+  .tagline{
+    color: var(--parchment-dim);
+    font-size:16px;
+    max-width:520px;
+    margin:0 auto;
+    line-height:1.8;
+  }
+
+  .divider{
+    width:120px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 28px auto 0;
+  }
+
+  /* ---------- Search ---------- */
+  .search-wrap{
+    max-width: 640px;
+    margin: -26px auto 0;
+    padding: 0 24px;
+    position:relative;
+    z-index:2;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 14px 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  }
+  .search-box input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color: var(--parchment);
+    font-family:'Tajawal', sans-serif;
+    font-size:16px;
+  }
+  .search-box input::placeholder{ color: var(--parchment-dim); }
+  .search-box svg{ flex-shrink:0; opacity:.8; }
+
+  /* ---------- Reciter grid ---------- */
+  main{ max-width: 1100px; margin: 0 auto; padding: 42px 24px; }
+  .section-title{
+    font-family:'Amiri', serif;
+    font-size:22px;
+    color: var(--gold-bright);
+    margin: 0 0 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .section-title small{
+    font-family:'Tajawal',sans-serif;
+    font-size:13px;
+    color: var(--parchment-dim);
+    font-weight:400;
+  }
+
+  #status{ color: var(--parchment-dim); padding: 40px 0; text-align:center; font-size:15px; }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .card{
+    background: linear-gradient(160deg, var(--ink-2), #0c241d);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 16px;
+    cursor:pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    position:relative;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(201,162,39,0.5);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .card .letter-badge{
+    width:38px;height:38px;
+    border-radius:50%;
+    background: rgba(201,162,39,0.12);
+    border:1px solid rgba(201,162,39,0.35);
+    color: var(--gold-bright);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Amiri',serif;
+    font-size:18px;
+    margin-bottom:12px;
+  }
+  .card .name{
+    font-size:16px;
+    font-weight:500;
+    color: var(--parchment);
+    margin-bottom:6px;
+  }
+  .card .meta{
+    font-size:12px;
+    color: var(--parchment-dim);
+  }
+
+  /* ---------- Reciter detail (surah list) ---------- */
+  .detail{
+    display:none;
+  }
+  .detail.active{ display:block; }
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:none;
+    border:1px solid var(--line);
+    color: var(--parchment-dim);
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    font-family:'Tajawal',sans-serif;
+    font-size:14px;
+    margin-bottom:22px;
+    transition: border-color .15s, color .15s;
+  }
+  .back-btn:hover{ border-color:var(--gold); color:var(--gold-bright); }
+
+  .reciter-heading{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom: 8px;
+  }
+  .reciter-heading h2{
+    font-family:'Amiri',serif;
+    font-size:30px;
+    margin:0;
+    color: var(--parchment);
+  }
+  .rewaya-select{
+    margin: 6px 0 26px;
+    color: var(--parchment-dim);
+    font-size:14px;
+  }
+  .rewaya-select select{
+    background: var(--ink-2);
+    color: var(--parchment);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px 12px;
+    font-family:'Tajawal',sans-serif;
+    margin-right:8px;
+  }
+
+  .surah-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap:10px;
+  }
+  .surah-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background: var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .surah-num{
+    width:30px;height:30px;
+    border-radius:50%;
+    background: rgba(31,92,77,0.5);
+    border:1px solid rgba(201,162,39,0.25);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+    color: var(--gold-bright);
+    flex-shrink:0;
+    font-family:'Amiri',serif;
+  }
+  .surah-name{
+    flex:1;
+    font-size:15px;
+    color: var(--parchment);
+  }
+  .surah-actions{ display:flex; gap:8px; }
+  .icon-btn{
+    width:34px;height:34px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    background: rgba(244,236,216,0.05);
+    border:1px solid var(--line);
+    color: var(--parchment);
+    cursor:pointer;
+    text-decoration:none;
+    transition: background .15s, border-color .15s;
+  }
+  .icon-btn:hover{ background: rgba(201,162,39,0.18); border-color: var(--gold); }
+  .icon-btn.playing{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* ---------- Sticky player ---------- */
+  .player-bar{
+    position:fixed; left:0; right:0; bottom:0;
+    background: rgba(8,20,16,0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 14px 24px;
+    display:none;
+    align-items:center;
+    gap:16px;
+    z-index: 50;
+  }
+  .player-bar.active{ display:flex; }
+  .player-bar .info{
+    min-width: 140px;
+    font-size:14px;
+    color: var(--parchment-dim);
+  }
+  .player-bar .info strong{ color: var(--gold-bright); display:block; font-size:15px; }
+  .player-bar audio{ flex:1; height:36px; }
+
+  footer{
+    text-align:center;
+    padding: 30px 24px 20px;
+    color: var(--parchment-dim);
+    font-size:13px;
+    opacity:.7;
+  }
+
+  @media (max-width:600px){
+    .surah-list{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">القرآن الكريم · صوتيات كاملة</div>
+  <h1>تحميل وسماع القرآن الكريم</h1>
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <p class="tagline">استمع أو حمّل القرآن الكريم كاملاً بصوت أكثر من مئتي قارئ، مباشرة وبدون أي تسجيل.</p>
+  <p class="tagline" style="font-size:13px; margin-top:10px; opacity:.7;">
+    يشمل الموقع تلاوات: ياسر الدوسري، عبد الباسط عبد الصمد، عبد الرحمن السديس، محمود خليل الحصري، سعد الغامدي، مشاري راشد العفاسي، وغيرهم من كبار القراء.
+  </p>
+  <div class="divider"></div>
+</header>
+
+<noscript>
+  <div style="text-align:center; padding:40px 20px; color:#f4ecd8;">
+    هذا الموقع يحتاج تفعيل JavaScript في متصفحك لعرض قائمة القراء والسور.
+  </div>
+</noscript>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="searchInput" type="text" placeholder="ابحث عن اسم القارئ...">
+  </div>
+</div>
+
+<main>
+  <div id="listView">
+    <h2 class="section-title">اختر القارئ <small id="countLabel"></small></h2>
+    <div id="status">جارٍ تحميل قائمة القرّاء...</div>
+    <div class="grid" id="reciterGrid"></div>
+  </div>
+
+  <div class="detail" id="detailView">
+    <button class="back-btn" id="backBtn">→ العودة إلى القرّاء</button>
+    <div class="reciter-heading">
+      <h2 id="reciterName"></h2>
+    </div>
+    <div class="rewaya-select" id="rewayaSelectWrap"></div>
+    <div class="surah-list" id="surahList"></div>
+  </div>
+</main>
+
+<div class="player-bar" id="playerBar">
+  <div class="info">
+    <strong id="nowPlayingName">—</strong>
+    <span id="nowPlayingReciter"></span>
+  </div>
+  <audio id="audioPlayer" controls></audio>
+</div>
+
+<footer>تُقدَّم التلاوات عبر واجهة mp3quran.net — منصة عربية موثوقة لصوتيات القرآن الكريم</footer>
+
+<script>
+const SURAH_NAMES = [
+"الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+"هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+"الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+"لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+"فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+"الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+"الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+"نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+"التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+"الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+"القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+"المسد","الإخلاص","الفلق","الناس"
+];
+
+let reciters = [];
+let currentReciter = null;
+
+const listView = document.getElementById('listView');
+const detailView = document.getElementById('detailView');
+const grid = document.getElementById('reciterGrid');
+const statusEl = document.getElementById('status');
+const countLabel = document.getElementById('countLabel');
+const searchInput = document.getElementById('searchInput');
+const backBtn = document.getElementById('backBtn');
+
+const playerBar = document.getElementById('playerBar');
+const audioPlayer = document.getElementById('audioPlayer');
+const nowPlayingName = document.getElementById('nowPlayingName');
+const nowPlayingReciter = document.getElementById('nowPlayingReciter');
+
+async function loadReciters(){
+  try{
+    const res = await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar');
+    const data = await res.json();
+    reciters = (data.reciters || []).filter(r => r.moshaf && r.moshaf.length > 0);
+    reciters.sort((a,b)=> a.name.localeCompare(b.name, 'ar'));
+    statusEl.style.display = 'none';
+    renderGrid(reciters);
+  }catch(err){
+    statusEl.textContent = 'تعذّر تحميل قائمة القرّاء. تحقق من اتصالك بالإنترنت وحاول تحديث الصفحة.';
+  }
+}
+
+function renderGrid(list){
+  countLabel.textContent = '(' + list.length + ' قارئ)';
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<div style="color:var(--parchment-dim);padding:20px;">لا توجد نتائج مطابقة.</div>';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  list.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="letter-badge">${r.letter || r.name[0]}</div>
+      <div class="name">${r.name}</div>
+      <div class="meta">${r.moshaf.length} رواية متاحة</div>
+    `;
+    card.addEventListener('click', () => openReciter(r));
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+}
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  const filtered = reciters.filter(r => r.name.includes(q));
+  renderGrid(filtered);
+});
+
+function openReciter(reciter){
+  currentReciter = reciter;
+  listView.style.display = 'none';
+  detailView.classList.add('active');
+  document.getElementById('reciterName').textContent = reciter.name;
+  renderRewayaSelect(reciter);
+}
+
+backBtn.addEventListener('click', () => {
+  detailView.classList.remove('active');
+  listView.style.display = 'block';
+});
+
+function renderRewayaSelect(reciter){
+  const wrap = document.getElementById('rewayaSelectWrap');
+  if(reciter.moshaf.length <= 1){
+    wrap.innerHTML = '';
+    renderSurahs(reciter.moshaf[0]);
+    return;
+  }
+  wrap.innerHTML = 'الرواية: <select id="moshafSelect"></select>';
+  const sel = document.getElementById('moshafSelect');
+  reciter.moshaf.forEach((m, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = m.name;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', () => renderSurahs(reciter.moshaf[sel.value]));
+  renderSurahs(reciter.moshaf[0]);
+}
+
+function renderSurahs(moshaf){
+  const surahList = document.getElementById('surahList');
+  surahList.innerHTML = '';
+  const nums = moshaf.surah_list.split(',').map(s => parseInt(s.trim(), 10)).filter(Boolean);
+  const frag = document.createDocumentFragment();
+  nums.forEach(num => {
+    const padded = String(num).padStart(3, '0');
+    const url = moshaf.server + padded + '.mp3';
+    const name = SURAH_NAMES[num - 1] || ('سورة ' + num);
+
+    const row = document.createElement('div');
+    row.className = 'surah-row';
+    row.innerHTML = `
+      <div class="surah-num">${num}</div>
+      <div class="surah-name">${name}</div>
+      <div class="surah-actions">
+        <button class="icon-btn play-btn" title="استماع" data-url="${url}" data-name="${name}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <a class="icon-btn" title="تحميل" href="${url}" download="${name}.mp3" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7,10 12,15 17,10"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
+        </a>
+      </div>
+    `;
+    frag.appendChild(row);
+  });
+  surahList.appendChild(frag);
+
+  surahList.querySelectorAll('.play-btn').forEach(btn => {
+    btn.addEventListener('click', () => playSurah(btn.dataset.url, btn.dataset.name));
+  });
+}
+
+function playSurah(url, name){
+  audioPlayer.src = url;
+  audioPlayer.play();
+  nowPlayingName.textContent = name;
+  nowPlayingReciter.textContent = currentReciter ? currentReciter.name : '';
+  playerBar.classList.add('active');
+
+  document.querySelectorAll('.play-btn').forEach(b => b.classList.remove('playing'));
+  const activeBtn = Array.from(document.querySelectorAll('.play-btn')).find(b => b.dataset.url === url);
+  if(activeBtn) activeBtn.classList.add('playing');
+}
+
+loadReciters();
+</script>
+</body>
+</html>
